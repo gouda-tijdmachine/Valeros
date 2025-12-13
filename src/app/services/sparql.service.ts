@@ -63,7 +63,7 @@ UNION {
   async _post<T>(url: string, query: string): Promise<T> {
     const normalizedQuery: string = query.replace(/\s*\n+\s*/g, ' ').trim();
     const body: string = `query=${encodeURIComponent(normalizedQuery)}`;
-
+console.log(query)
     const response: unknown = await this.api.postData<unknown>(url, body, {
       headers: {
         'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
