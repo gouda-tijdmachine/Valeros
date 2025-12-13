@@ -22,10 +22,10 @@ export const gtmSettings: SettingsModel = {
         label: 'Gouda Tijdmachine',
         endpointUrls: [
           { sparql: 'https://qlever.coret.org/gtm-geo-beeldbank' },
-          { sparql: 'https://api.triplydb.com/datasets/none/sdo/sparql' },
+/*        { sparql: 'https://api.triplydb.com/datasets/none/sdo/sparql' },
           { sparql: 'https://api.triplydb.com/datasets/w3c/rdf/sparql' },
           { sparql: 'https://api.triplydb.com/datasets/w3c/rdfs/sparql' },
-          { sparql: 'https://api.triplydb.com/datasets/ica/rico/sparql' },
+          { sparql: 'https://api.triplydb.com/datasets/ica/rico/sparql' }, */
         ],
       },
     },
@@ -51,14 +51,19 @@ export const gtmSettings: SettingsModel = {
   filtering: {
     ...defaultSettings.filtering,
     filterOptions: {
-      type: {
+/*      type: {
         label: 'Type',
         fieldIds: ['http://www.w3.org/1999/02/22-rdf-syntax-ns#type'],
         values: [],
-      },
+      }, */
       creator: {
-        label: 'Creator',
+        label: 'Vervaardiger',
         fieldIds: ['https://schema.org/creator'],
+        values: [],
+      },
+      straat: {
+        label: 'Straat',
+        fieldIds: ['https://schema.org/spatialCoverage'],
         values: [],
       },
     },
@@ -88,18 +93,31 @@ export const gtmSettings: SettingsModel = {
               'https://schema.org/description',
               'https://schema.org/locationCreated',
               'https://schema.org/spatialCoverage',
-              'https://schema.org/image',
-              'https://schema.org/thumbnailUrl',
               '*',
             ],
           },
         ],
-        [PredicateVisibility.Hide]: [{ predicates: [] }],
+        [PredicateVisibility.Hide]: [
+          { 
+            predicates: [
+            'https://schema.org/image',
+            'https://schema.org/thumbnailUrl',
+            'https://schema.org/identifier',
+            'https://schema.org/hasRepresentation',
+            ] 
+          }
+        ],
       },
       [ViewMode.Grid]: {
         [PredicateVisibility.SearchHits]: [],
         [PredicateVisibility.Details]: [],
-        [PredicateVisibility.Hide]: [],
+        [PredicateVisibility.Hide]: [
+          { 
+            predicates: [
+            'https://schema.org/image',
+            ] 
+          }
+        ],
       },
     },
     alwaysHide: [...defaultSettings.predicateVisibility.alwaysHide],
