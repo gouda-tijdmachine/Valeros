@@ -63,7 +63,7 @@ export const gtmSettings: SettingsModel = {
       },
       straat: {
         label: 'Straat',
-        fieldIds: ['https://schema.org/spatialCoverage'],
+        fieldIds: ['https://schema.org/spatialCoverage'], /* ded straten zitten binnen de blank nodes, hoe laag dieper? */
         values: [],
       },
     },
